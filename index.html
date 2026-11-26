@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Profesional | Desarrollador Software</title>
+    <title>Portafolio Profesional | Carlos Darbeau</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -134,6 +134,22 @@
             animation: blink 1s step-start infinite;
         }
         @keyframes blink { 50% { opacity: 0; } }
+
+        /* Estilos del Asistente Virtual */
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 10px;
+        }
+        @keyframes chatPopIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .chat-animate-in {
+            animation: chatPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
 <body class="relative min-h-screen text-slate-200 selection:bg-indigo-500 selection:text-white">
@@ -149,11 +165,11 @@
             <a href="#hero" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 p-[1px] flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
                     <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-                        <span class="font-extrabold text-indigo-400 text-lg">D</span>
+                        <span class="font-extrabold text-indigo-400 text-lg" id="navLogoInitial">C</span>
                     </div>
                 </div>
                 <span class="font-bold text-lg tracking-tight text-white group-hover:text-indigo-300 transition-colors" id="navBrandName">
-                    DevName<span class="text-indigo-500">.</span>dev
+                    Carlos<span class="text-indigo-500">.dev</span>
                 </span>
             </a>
 
@@ -214,7 +230,7 @@
                 <!-- Main Greeting & Role Title -->
                 <div class="space-y-4">
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-100">
-                        Hola, soy <span class="text-gradient" id="heroNameDisplay">Carlos Developer</span>
+                        Hola, soy <span class="text-gradient" id="heroNameDisplay">Carlos Darbeau</span>
                     </h1>
                     <div class="h-12 flex items-center justify-center">
                         <p class="text-xl sm:text-3xl text-slate-400 font-medium tracking-wide">
@@ -225,7 +241,7 @@
 
                 <!-- Tagline Summary -->
                 <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed" id="heroBioDisplay">
-                    Diseño y desarrollo soluciones digitales robustas, escalables y visualmente impactantes. Enfocado en transformar ideas complejas en experiencias web intuitivas y de alto rendimiento.
+                    Analista de Sistemas enfocado en crear arquitecturas web escalables y experiencias digitales dinámicas de alto rendimiento. Apasionado por React, Node.js y soluciones cloud.
                 </p>
 
                 <!-- CTA Action Buttons -->
@@ -234,10 +250,10 @@
                         <span>Ver Proyectos</span>
                         <i class="fa-solid fa-arrow-right text-sm"></i>
                     </a>
-                    <a href="#contact" class="px-7 py-3.5 rounded-xl font-semibold text-slate-200 glass-card hover:bg-slate-800/60 border border-slate-700/60 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
-                        <i class="fa-regular fa-envelope"></i>
-                        <span>Contactar</span>
-                    </a>
+                    <button onclick="toggleChatWidget()" class="px-7 py-3.5 rounded-xl font-semibold text-slate-200 glass-card hover:bg-slate-800/60 border border-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-robot text-indigo-400"></i>
+                        <span>Hablar con mi Asistente</span>
+                    </button>
                 </div>
 
                 <!-- Metric Quick Stats Banner -->
@@ -280,13 +296,14 @@
                         <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 to-emerald-500 opacity-30 blur-xl"></div>
                         
                         <div class="relative glass-card p-4 rounded-3xl overflow-hidden border border-slate-700/50">
-                            <img id="aboutImage" src="foto.jpg.jpg" alt="Profile Avatar" class="w-full h-80 object-cover rounded-2xl filter brightness-95 contrast-105">
+                            <!-- Tu foto de perfil (asegúrate de tener foto.jpg en la misma carpeta que este HTML) -->
+                            <img id="aboutImage" src="foto.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Carlos+Darbeau&background=1e1b4b&color=818cf8&size=500&font-size=0.35';" alt="Carlos Darbeau" class="w-full h-80 object-cover object-center rounded-2xl filter brightness-95 contrast-105">
                             
                             <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
                                 <div class="flex items-center justify-between">
                                     <div>
-                                        <h4 class="font-bold text-white text-sm" id="aboutProfileRole">Fullstack Software Engineer</h4>
-                                        <p class="text-xs text-slate-400" id="aboutLocation"><i class="fa-solid fa-location-dot text-indigo-400 mr-1"></i> Remoto / Ciudad de Caracas</p>
+                                        <h4 class="font-bold text-white text-sm" id="aboutProfileRole">Fullstack Developer</h4>
+                                        <p class="text-xs text-slate-400" id="aboutLocation"><i class="fa-solid fa-location-dot text-indigo-400 mr-1"></i> Caracas, Venezuela (Remoto)</p>
                                     </div>
                                     <div class="flex gap-2">
                                         <a href="#contact" class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 hover:bg-indigo-600 hover:text-white flex items-center justify-center transition-all">
@@ -305,7 +322,7 @@
                         Construyendo experiencias web modernas con pasión y precisión técnica.
                     </h3>
                     <p class="text-slate-400 leading-relaxed text-base" id="aboutFullStory">
-                        Con varios años de trayectoria en la industria tecnológica, me he especializado en construir productos digitales completos, desde interfaces de usuario altamente interactivas hasta arquitecturas backend resistentes e integraciones de APIs complejas. Mi enfoque principal es crear software limpio, accesible y centrado en la usabilidad del usuario final.
+                        Analista de Sistemas enfocado en crear arquitecturas web escalables y experiencias digitales dinámicas de alto rendimiento. Apasionado por React, Node.js y soluciones cloud.
                     </p>
 
                     <!-- Feature Pillars Grid -->
@@ -365,10 +382,10 @@
 
             <!-- Tab Selectors -->
             <div class="flex justify-center gap-2 mb-10 flex-wrap">
-                <button onclick="switchSkillTab('all')" class="skill-tab-btn active font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-indigo-500/50 bg-indigo-600/20 text-indigo-300 transition-all">Todos</button>
-                <button onclick="switchSkillTab('frontend')" class="skill-tab-btn font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition-all">Frontend</button>
-                <button onclick="switchSkillTab('backend')" class="skill-tab-btn font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition-all">Backend & DB</button>
-                <button onclick="switchSkillTab('tools')" class="skill-tab-btn font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition-all">Herramientas & DevOps</button>
+                <button onclick="switchSkillTab(event, 'all')" class="skill-tab-btn active font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-indigo-500/50 bg-indigo-600/20 text-indigo-300 transition-all">Todos</button>
+                <button onclick="switchSkillTab(event, 'frontend')" class="skill-tab-btn font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition-all">Frontend</button>
+                <button onclick="switchSkillTab(event, 'backend')" class="skill-tab-btn font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition-all">Backend & DB</button>
+                <button onclick="switchSkillTab(event, 'tools')" class="skill-tab-btn font-medium text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-slate-800 bg-slate-900/50 text-slate-400 hover:text-white transition-all">Herramientas & DevOps</button>
             </div>
 
             <!-- Skills Grid -->
@@ -381,7 +398,7 @@
         <!-- 4. EXPERIENCIA LABORAL TIMELINE (CUSTOMIZABLE) -->
         <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
             <div class="flex flex-col items-center mb-12 text-center">
-                <span class="text-xs uppercase font-bold tracking-widest text-emerald-400 mb-2">Trayectoria Professional</span>
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-400 mb-2">Trayectoria Profesional</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">Experiencia Laboral</h2>
                 <p class="text-sm text-slate-400 mt-2">Puedes añadir o modificar tus empleos usando el botón de la barra superior</p>
                 <div class="w-16 h-1 bg-gradient-to-r from-emerald-400 to-indigo-500 rounded-full mt-4"></div>
@@ -404,10 +421,10 @@
 
             <!-- Project Filters -->
             <div class="flex justify-center gap-2 mb-10 flex-wrap">
-                <button onclick="filterProjects('all')" class="proj-filter-btn active font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-indigo-600 text-white transition-all">Todos</button>
-                <button onclick="filterProjects('web')" class="proj-filter-btn font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-white transition-all">Web Apps</button>
-                <button onclick="filterProjects('fullstack')" class="proj-filter-btn font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-white transition-all">Fullstack</button>
-                <button onclick="filterProjects('mobile')" class="proj-filter-btn font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-white transition-all">Mobile</button>
+                <button onclick="filterProjects(event, 'all')" class="proj-filter-btn active font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-indigo-600 text-white transition-all">Todos</button>
+                <button onclick="filterProjects(event, 'web')" class="proj-filter-btn font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-white transition-all">Web Apps</button>
+                <button onclick="filterProjects(event, 'fullstack')" class="proj-filter-btn font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-white transition-all">Fullstack</button>
+                <button onclick="filterProjects(event, 'mobile')" class="proj-filter-btn font-medium text-xs sm:text-sm px-4 py-2 rounded-lg bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-white transition-all">Mobile</button>
             </div>
 
             <!-- Projects Grid -->
@@ -439,7 +456,7 @@
                                 <div>
                                     <div class="text-xs text-slate-400 font-medium">Correo Electrónico</div>
                                     <div class="flex items-center gap-2">
-                                        <span class="text-sm font-semibold text-slate-200" id="contactEmailDisplay">contacto@devportfolio.com</span>
+                                        <span class="text-sm font-semibold text-slate-200" id="contactEmailDisplay">carlos.darbeau@work.dev</span>
                                         <button onclick="copyEmailToClipboard()" class="text-xs text-indigo-400 hover:text-indigo-300" title="Copiar correo">
                                             <i class="fa-regular fa-copy"></i>
                                         </button>
@@ -453,7 +470,7 @@
                                 </div>
                                 <div>
                                     <div class="text-xs text-slate-400 font-medium">Ubicación</div>
-                                    <div class="text-sm font-semibold text-slate-200" id="contactLocationDisplay">Disponible Remoto Worldwide</div>
+                                    <div class="text-sm font-semibold text-slate-200" id="contactLocationDisplay">Caracas, Venezuela (Remoto)</div>
                                 </div>
                             </div>
                         </div>
@@ -521,7 +538,7 @@
     <footer class="border-t border-slate-900 py-8 px-4 text-center text-xs text-slate-500">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                © <span id="footerYear"></span> <span id="footerName">DevName</span>. Todos los derechos reservados.
+                © <span id="footerYear"></span> <span id="footerName">Carlos Darbeau</span>. Todos los derechos reservados.
             </div>
             <div class="flex gap-4 text-slate-400">
                 <a href="#hero" class="hover:text-white transition-colors">Inicio</a>
@@ -530,6 +547,76 @@
             </div>
         </div>
     </footer>
+
+    <!-- ========================================================================= -->
+    <!-- WIDGET ASISTENTE VIRTUAL FLOTANTE                                         -->
+    <!-- ========================================================================= -->
+    <div id="virtualAssistantWidget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Ventana de Chat -->
+        <div id="chatWindow" class="hidden mb-4 w-[350px] sm:w-[380px] max-w-[92vw] h-[480px] rounded-2xl glass-card border border-indigo-500/30 shadow-2xl flex flex-col overflow-hidden chat-animate-in bg-slate-950/95">
+            <!-- Cabecera del Chat -->
+            <div class="px-4 py-3.5 bg-gradient-to-r from-indigo-950/90 to-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-robot text-sm"></i>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-950 rounded-full"></span>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white leading-tight" id="botHeaderName">Asistente de Carlos</h4>
+                        <span class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                            En línea · Respuesta inmediata
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button onclick="resetChatHistory()" title="Reiniciar conversación" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800/70 transition-colors">
+                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                    </button>
+                    <button onclick="toggleChatWidget()" title="Cerrar chat" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800/70 transition-colors">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de Mensajes -->
+            <div id="chatMessagesContainer" class="chat-messages flex-1 p-4 overflow-y-auto space-y-3 text-sm">
+                <!-- Mensajes inyectados por JS -->
+            </div>
+
+            <!-- Preguntas Rápidas (Chips) -->
+            <div class="px-3 py-2 border-t border-slate-800/80 bg-slate-900/50 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="sendQuickPrompt('¿Cuál es tu experiencia laboral?')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/30 transition-all">
+                    💼 Experiencia
+                </button>
+                <button onclick="sendQuickPrompt('¿Qué tecnologías dominas?')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition-all">
+                    ⚡ Tecnologías
+                </button>
+                <button onclick="sendQuickPrompt('Muéstrame tus proyectos')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/30 transition-all">
+                    🚀 Proyectos
+                </button>
+                <button onclick="sendQuickPrompt('¿Cómo puedo contactarte?')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition-all">
+                    ✉️ Contacto
+                </button>
+            </div>
+
+            <!-- Formulario de Entrada -->
+            <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-900 border-t border-slate-800 flex items-center gap-2">
+                <input type="text" id="chatUserInput" placeholder="Pregúntame sobre Carlos..." autocomplete="off" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                <button type="submit" class="w-9 h-9 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-emerald-500 text-white flex items-center justify-center shadow-lg transition-all shrink-0">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Botón Flotante Disparador -->
+        <button onclick="toggleChatWidget()" id="chatFloatingBtn" class="group relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-500 text-white shadow-xl shadow-indigo-600/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center">
+            <i class="fa-solid fa-comment-dots text-2xl group-hover:rotate-12 transition-transform"></i>
+            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-slate-950"></span>
+            </span>
+        </button>
+    </div>
 
     <!-- MODAL DE PERSONALIZACIÓN Y EDICIÓN EN TIEMPO REAL -->
     <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
@@ -547,7 +634,7 @@
 
             <!-- Edit Personal Info Form -->
             <div class="space-y-4">
-                <h4 class="text-sm font-bold text-indigo-300 uppercase tracking-wider">Datos Personales</h4>
+                <h4 class="text-sm font-bold text-indigo-300 uppercase tracking-wider">Datos Personales & Foto</h4>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -558,6 +645,11 @@
                         <label class="block text-xs text-slate-300 mb-1">Rol / Especialidad</label>
                         <input id="inputRole" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-200">
                     </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Ruta o URL de Foto de Perfil</label>
+                    <input id="inputPhoto" type="text" placeholder="Ej: foto.jpg o https://..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-200">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -601,7 +693,7 @@
     </div>
 
     <!-- Notification Toast Element -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden glass-card px-4 py-3 rounded-xl border border-indigo-500/40 text-slate-200 text-sm shadow-2xl flex items-center gap-3">
+    <div id="toastNotification" class="fixed bottom-24 right-6 z-50 hidden glass-card px-4 py-3 rounded-xl border border-indigo-500/40 text-slate-200 text-sm shadow-2xl flex items-center gap-3">
         <i class="fa-solid fa-circle-check text-indigo-400 text-lg"></i>
         <span id="toastMessage">Acción realizada exitosamente</span>
     </div>
@@ -612,6 +704,7 @@
         let userProfile = {
             name: "Carlos Darbeau",
             role: "Fullstack Developer",
+            photo: "foto.jpg",
             email: "carlos.darbeau@work.dev",
             location: "Caracas, Venezuela (Remoto)",
             bio: "Analista de Sistemas enfocado en crear arquitecturas web escalables y experiencias digitales dinámicas de alto rendimiento. Apasionado por React, Node.js y soluciones cloud.",
@@ -624,7 +717,7 @@
             {
                 id: 1,
                 role: "Junior Fullstack Engineer",
-                company: " ",
+                company: "Proyectos Independientes & Consultoría",
                 date: "Presente",
                 description: "Liderazgo del equipo de desarrollo frontend. Implementación de una arquitectura micro-frontend con React y Next.js que optimizó el tiempo de carga en un 40%.",
                 tags: ["React", "TypeScript", "Node.js", "GraphQL", "AWS"]
@@ -632,16 +725,16 @@
             {
                 id: 2,
                 role: "Fullstack Web Developer",
-                company: " ",
-                date: " ",
+                company: "Desarrollo Web & SaaS",
+                date: "2023 - 2024",
                 description: "Desarrollo de aplicaciones SaaS a medida para clientes internacionales. Creación de APIs RESTful integradas con pasarelas de pago Stripe y sistemas de autenticación OAuth2.",
                 tags: ["Vue.js", "Express", "PostgreSQL", "Tailwind CSS", "Docker"]
             },
             {
                 id: 3,
                 role: "Frontend Developer",
-                company: " ",
-                date: " ",
+                company: "Soluciones Digitales",
+                date: "2022 - 2023",
                 description: "Diseño e implementación de interfaces responsive accesibles (WCAG 2.1). Colaboración estrecha con diseñadores UX/UI en Figma para trasladar mockups a código funcional.",
                 tags: ["JavaScript", "HTML5/CSS3", "Sass", "REST APIs", "Git"]
             }
@@ -711,7 +804,9 @@
 
         // --- 2. RENDER FUNCTIONS ---
         function renderProfile() {
-            document.getElementById('navBrandName').innerHTML = `${userProfile.name.split(' ')[0]}<span class="text-indigo-500">.dev</span>`;
+            const firstName = userProfile.name.split(' ')[0] || 'Dev';
+            document.getElementById('navLogoInitial').innerText = firstName.charAt(0).toUpperCase();
+            document.getElementById('navBrandName').innerHTML = `${firstName}<span class="text-indigo-500">.dev</span>`;
             document.getElementById('heroNameDisplay').innerText = userProfile.name;
             document.getElementById('heroBioDisplay').innerText = userProfile.bio;
             document.getElementById('aboutFullStory').innerText = userProfile.bio;
@@ -721,6 +816,13 @@
             document.getElementById('contactLocationDisplay').innerText = userProfile.location;
             document.getElementById('footerName').innerText = userProfile.name;
             document.getElementById('footerYear').innerText = new Date().getFullYear();
+            document.getElementById('botHeaderName').innerText = `Asistente de ${firstName}`;
+
+            // Actualizar foto de perfil
+            const imgEl = document.getElementById('aboutImage');
+            if (imgEl && userProfile.photo) {
+                imgEl.src = userProfile.photo;
+            }
 
             document.getElementById('statYears').innerText = userProfile.yearsExp;
             document.getElementById('statProjects').innerText = userProfile.projectsCount;
@@ -731,27 +833,29 @@
             const container = document.getElementById('experienceTimeline');
             container.innerHTML = '';
 
-            experiences.forEach((exp, idx) => {
+            experiences.forEach((exp) => {
                 const item = document.createElement('div');
                 item.className = 'relative pl-6 sm:pl-8 group';
                 
-                // Tech tags markup
                 const tagsMarkup = exp.tags ? exp.tags.map(t => `<span class="px-2.5 py-1 text-[11px] font-medium rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">${t}</span>`).join(' ') : '';
+                const companyBadge = exp.company && exp.company.trim() !== '' 
+                    ? `<span class="text-sm font-semibold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-lg border border-indigo-500/20">${exp.company}</span>` 
+                    : '';
+                const dateBadge = exp.date && exp.date.trim() !== ''
+                    ? `<div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-emerald-400 mb-2">${exp.date}</div>`
+                    : '';
 
                 item.innerHTML = `
                     <!-- Timeline Dot -->
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-900 border-2 border-indigo-500 group-hover:bg-indigo-500 group-hover:scale-125 transition-all shadow-lg shadow-indigo-500/50"></div>
                     
-                    <!-- Date badge -->
-                    <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-emerald-400 mb-2">
-                        ${exp.date}
-                    </div>
+                    ${dateBadge}
 
                     <!-- Experience Card -->
                     <div class="glass-card p-6 rounded-2xl glass-card-hover">
                         <h3 class="text-xl font-bold text-slate-100 flex items-center justify-between flex-wrap gap-2">
                             <span>${exp.role}</span>
-                            <span class="text-sm font-semibold text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-lg border border-indigo-500/20">${exp.company}</span>
+                            ${companyBadge}
                         </h3>
                         <p class="text-slate-400 text-sm mt-3 leading-relaxed">
                             ${exp.description}
@@ -863,7 +967,7 @@
             let typeSpeed = isDeleting ? 40 : 80;
 
             if (!isDeleting && charIndex === currentRole.length) {
-                typeSpeed = 2000; // Pause at end
+                typeSpeed = 2000;
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
@@ -875,21 +979,21 @@
         }
 
         // --- 4. INTERACTION HANDLERS & MODAL LOGIC ---
-        function switchSkillTab(category) {
+        function switchSkillTab(e, category) {
             document.querySelectorAll('.skill-tab-btn').forEach(btn => {
                 btn.classList.remove('bg-indigo-600/20', 'text-indigo-300', 'border-indigo-500/50');
                 btn.classList.add('bg-slate-900/50', 'text-slate-400', 'border-slate-800');
             });
-            event.target.classList.add('bg-indigo-600/20', 'text-indigo-300', 'border-indigo-500/50');
+            e.target.classList.add('bg-indigo-600/20', 'text-indigo-300', 'border-indigo-500/50');
             renderSkills(category);
         }
 
-        function filterProjects(category) {
+        function filterProjects(e, category) {
             document.querySelectorAll('.proj-filter-btn').forEach(btn => {
                 btn.classList.remove('bg-indigo-600', 'text-white');
                 btn.classList.add('bg-slate-900/60', 'text-slate-400');
             });
-            event.target.classList.add('bg-indigo-600', 'text-white');
+            e.target.classList.add('bg-indigo-600', 'text-white');
             renderProjects(category);
         }
 
@@ -898,9 +1002,9 @@
             const isHidden = modal.classList.contains('hidden');
             
             if (isHidden) {
-                // Populate modal fields with state
                 document.getElementById('inputName').value = userProfile.name;
                 document.getElementById('inputRole').value = userProfile.role;
+                document.getElementById('inputPhoto').value = userProfile.photo;
                 document.getElementById('inputEmail').value = userProfile.email;
                 document.getElementById('inputLocation').value = userProfile.location;
                 document.getElementById('inputBio').value = userProfile.bio;
@@ -954,6 +1058,7 @@
         function saveProfileChanges() {
             userProfile.name = document.getElementById('inputName').value;
             userProfile.role = document.getElementById('inputRole').value;
+            userProfile.photo = document.getElementById('inputPhoto').value.trim() || 'foto.jpg';
             userProfile.email = document.getElementById('inputEmail').value;
             userProfile.location = document.getElementById('inputLocation').value;
             userProfile.bio = document.getElementById('inputBio').value;
@@ -961,17 +1066,19 @@
             renderProfile();
             renderExperience();
             toggleEditModal();
-            showToast("Perfil y Experiencias actualizados");
+            showToast("Perfil, foto y experiencias actualizados");
         }
 
         function copyEmailToClipboard() {
             const email = userProfile.email;
-            const dummy = document.createElement('textarea');
-            document.body.appendChild(dummy);
-            dummy.value = email;
-            dummy.select();
-            document.execCommand('copy');
-            document.body.removeChild(dummy);
+            navigator.clipboard?.writeText(email).catch(() => {
+                const dummy = document.createElement('textarea');
+                document.body.appendChild(dummy);
+                dummy.value = email;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+            });
             showToast("¡Correo copiado al portapapeles!");
         }
 
@@ -990,6 +1097,137 @@
             setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
+        // --- 5. LÓGICA DEL ASISTENTE VIRTUAL ---
+        function toggleChatWidget() {
+            const chatWin = document.getElementById('chatWindow');
+            chatWin.classList.toggle('hidden');
+            if (!chatWin.classList.contains('hidden')) {
+                document.getElementById('chatUserInput').focus();
+            }
+        }
+
+        function initChatGreeting() {
+            const container = document.getElementById('chatMessagesContainer');
+            container.innerHTML = '';
+            appendChatMessage(
+                `¡Hola! 👋 Soy el asistente virtual de <strong>${userProfile.name}</strong> (${userProfile.role}). Puedo contarte sobre su experiencia laboral, stack tecnológico, proyectos o datos de contacto. ¿Qué te gustaría saber?`,
+                'bot'
+            );
+        }
+
+        function resetChatHistory() {
+            initChatGreeting();
+            showToast("Conversación reiniciada");
+        }
+
+        function sendQuickPrompt(text) {
+            const input = document.getElementById('chatUserInput');
+            input.value = text;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatUserInput');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            appendChatMessage(userText, 'user');
+            input.value = '';
+
+            // Mostrar indicador de escritura
+            const typingId = showBotTyping();
+
+            setTimeout(() => {
+                removeBotTyping(typingId);
+                const reply = generateSmartPortfolioReply(userText);
+                appendChatMessage(reply, 'bot');
+            }, 500);
+        }
+
+        function appendChatMessage(htmlContent, sender) {
+            const container = document.getElementById('chatMessagesContainer');
+            const wrapper = document.createElement('div');
+            wrapper.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user'
+                ? 'max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-indigo-600 text-white text-xs leading-relaxed shadow-md'
+                : 'max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-900 border border-slate-800 text-slate-200 text-xs leading-relaxed shadow-md';
+
+            bubble.innerHTML = htmlContent;
+            wrapper.appendChild(bubble);
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showBotTyping() {
+            const container = document.getElementById('chatMessagesContainer');
+            const id = 'typing-' + Date.now();
+            const wrapper = document.createElement('div');
+            wrapper.id = id;
+            wrapper.className = 'flex justify-start';
+            wrapper.innerHTML = `
+                <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-slate-900 border border-slate-800 text-slate-400 text-xs flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.15s"></span>
+                    <span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        function removeBotTyping(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Cerebro dinámico conectado al perfil, experiencias, skills y proyectos actuales
+        function generateSmartPortfolioReply(rawQuestion) {
+            const q = rawQuestion.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            // 1. Experiencia laboral
+            if (q.includes('experiencia') || q.includes('trabajo') || q.includes('empleo') || q.includes('trayectoria') || q.includes('cargo')) {
+                if (!experiences.length) {
+                    return `${userProfile.name} es ${userProfile.role}. Actualmente está abierto a nuevos retos profesionales.`;
+                }
+                const list = experiences.map(e => `• <strong>${e.role}</strong>${e.company.trim() ? ` en ${e.company}` : ''} (${e.date || 'Actual'}): ${e.description}`).join('<br><br>');
+                return `Aquí tienes el resumen de la trayectoria de <strong>${userProfile.name}</strong>:<br><br>${list}`;
+            }
+
+            // 2. Habilidades / Tecnologías
+            if (q.includes('tecnolog') || q.includes('habilidad') || q.includes('stack') || q.includes('lenguaje') || q.includes('dominas') || q.includes('react') || q.includes('node')) {
+                const topSkills = skillsData.map(s => s.name).join(', ');
+                return `<strong>${userProfile.name}</strong> domina tecnologías Fullstack como:<br><br>⚡ <strong>Stack:</strong> ${topSkills}.<br><br>Puedes filtrar cada área (Frontend, Backend o DevOps) en la sección de <em>Habilidades</em>.`;
+            }
+
+            // 3. Proyectos
+            if (q.includes('proyecto') || q.includes('portafolio') || q.includes('app') || q.includes('sistema') || q.includes('hecho')) {
+                const projs = projectsData.map(p => `• <strong>${p.title}</strong>: ${p.description}`).join('<br>');
+                return `Estos son algunos de los proyectos destacados de ${userProfile.name}:<br><br>${projs}`;
+            }
+
+            // 4. Contacto / Ubicación / Disponibilidad
+            if (q.includes('contact') || q.includes('correo') || q.includes('email') || q.includes('ubicacion') || q.includes('donde') || q.includes('disponib') || q.includes('contratar')) {
+                return `📍 <strong>Ubicación:</strong> ${userProfile.location}<br>✉️ <strong>Correo:</strong> <a href="mailto:${userProfile.email}" class="text-indigo-400 underline">${userProfile.email}</a><br><br>Actualmente está disponible para proyectos, consultorías o vacantes a tiempo completo.`;
+            }
+
+            // 5. Quién es / Perfil
+            if (q.includes('quien') || q.includes('sobre ti') || q.includes('perfil') || q.includes('carlos') || q.includes('estudios') || q.includes('analista')) {
+                return `<strong>${userProfile.name}</strong> es ${userProfile.role}.<br><br>${userProfile.bio}`;
+            }
+
+            // 6. Saludos
+            if (q.includes('hola') || q.includes('buenos') || q.includes('buenas') || q.includes('saludos')) {
+                return `¡Hola! ¿En qué te puedo ayudar respecto al perfil profesional de ${userProfile.name}? Puedes preguntarme por su <strong>experiencia</strong>, <strong>tecnologías</strong> o <strong>proyectos</strong>.`;
+            }
+
+            // Respuesta por defecto inteligente
+            return `Puedo ayudarte con información específica sobre <strong>${userProfile.name}</strong>:<br>• Escribe <em>"experiencia"</em> para ver sus roles.<br>• Escribe <em>"tecnologías"</em> para conocer su stack.<br>• Escribe <em>"contacto"</em> para obtener su correo (${userProfile.email}).`;
+        }
+
         // Mobile Menu toggle
         document.getElementById('mobileMenuBtn').addEventListener('click', () => {
             const menu = document.getElementById('mobileMenu');
@@ -1002,13 +1240,14 @@
             });
         });
 
-        // --- 5. INITIAL ONLOAD EXECUTION ---
+        // --- 6. INITIAL ONLOAD EXECUTION ---
         window.onload = function () {
             renderProfile();
             renderExperience();
             renderSkills('all');
             renderProjects('all');
             handleTypingEffect();
+            initChatGreeting();
         };
     </script>
 </body>
