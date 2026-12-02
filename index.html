@@ -143,6 +143,13 @@
             background: rgba(99, 102, 241, 0.4);
             border-radius: 10px;
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
         @keyframes chatPopIn {
             from { opacity: 0; transform: translateY(15px) scale(0.95); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -252,7 +259,7 @@
                     </a>
                     <button onclick="toggleChatWidget()" class="px-7 py-3.5 rounded-xl font-semibold text-slate-200 glass-card hover:bg-slate-800/60 border border-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
                         <i class="fa-solid fa-robot text-indigo-400"></i>
-                        <span>Hablar con mi Asistente</span>
+                        <span>Hablar con mi Asistente IA</span>
                     </button>
                 </div>
 
@@ -296,7 +303,6 @@
                         <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-indigo-500 to-emerald-500 opacity-30 blur-xl"></div>
                         
                         <div class="relative glass-card p-4 rounded-3xl overflow-hidden border border-slate-700/50">
-                            <!-- Tu foto de perfil (asegúrate de tener foto.jpg en la misma carpeta que este HTML) -->
                             <img id="aboutImage" src="foto.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Carlos+Darbeau&background=1e1b4b&color=818cf8&size=500&font-size=0.35';" alt="Carlos Darbeau" class="w-full h-80 object-cover object-center rounded-2xl filter brightness-95 contrast-105">
                             
                             <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
@@ -549,11 +555,11 @@
     </footer>
 
     <!-- ========================================================================= -->
-    <!-- WIDGET ASISTENTE VIRTUAL FLOTANTE                                         -->
+    <!-- WIDGET ASISTENTE VIRTUAL FLOTANTE (CONECTADO A CLOUDFLARE WORKER + GEMINI)-->
     <!-- ========================================================================= -->
     <div id="virtualAssistantWidget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
         <!-- Ventana de Chat -->
-        <div id="chatWindow" class="hidden mb-4 w-[350px] sm:w-[380px] max-w-[92vw] h-[480px] rounded-2xl glass-card border border-indigo-500/30 shadow-2xl flex flex-col overflow-hidden chat-animate-in bg-slate-950/95">
+        <div id="chatWindow" class="hidden mb-4 w-[350px] sm:w-[390px] max-w-[92vw] h-[500px] rounded-2xl glass-card border border-indigo-500/30 shadow-2xl flex flex-col overflow-hidden chat-animate-in bg-slate-950/95">
             <!-- Cabecera del Chat -->
             <div class="px-4 py-3.5 bg-gradient-to-r from-indigo-950/90 to-slate-900/90 border-b border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-3">
@@ -562,9 +568,9 @@
                         <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-950 rounded-full"></span>
                     </div>
                     <div>
-                        <h4 class="text-sm font-bold text-white leading-tight" id="botHeaderName">Asistente de Carlos</h4>
+                        <h4 class="text-sm font-bold text-white leading-tight" id="botHeaderName">Asistente IA de Carlos</h4>
                         <span class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
-                            En línea · Respuesta inmediata
+                            En línea · Powered by Gemini
                         </span>
                     </div>
                 </div>
@@ -593,6 +599,9 @@
                 </button>
                 <button onclick="sendQuickPrompt('Muéstrame tus proyectos')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/30 transition-all">
                     🚀 Proyectos
+                </button>
+                <button onclick="sendQuickPrompt('¿Cuál es tu disponibilidad y modalidad de trabajo?')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition-all">
+                    🎯 Disponibilidad
                 </button>
                 <button onclick="sendQuickPrompt('¿Cómo puedo contactarte?')" class="shrink-0 px-2.5 py-1 text-[11px] font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition-all">
                     ✉️ Contacto
@@ -717,7 +726,7 @@
             {
                 id: 1,
                 role: "Junior Fullstack Engineer",
-                company: "Proyectos Independientes & Consultoría",
+                company: " ",
                 date: "Presente",
                 description: "Liderazgo del equipo de desarrollo frontend. Implementación de una arquitectura micro-frontend con React y Next.js que optimizó el tiempo de carga en un 40%.",
                 tags: ["React", "TypeScript", "Node.js", "GraphQL", "AWS"]
@@ -725,16 +734,16 @@
             {
                 id: 2,
                 role: "Fullstack Web Developer",
-                company: "Desarrollo Web & SaaS",
-                date: "2023 - 2024",
+                company: " ",
+                date: " ",
                 description: "Desarrollo de aplicaciones SaaS a medida para clientes internacionales. Creación de APIs RESTful integradas con pasarelas de pago Stripe y sistemas de autenticación OAuth2.",
                 tags: ["Vue.js", "Express", "PostgreSQL", "Tailwind CSS", "Docker"]
             },
             {
                 id: 3,
                 role: "Frontend Developer",
-                company: "Soluciones Digitales",
-                date: "2022 - 2023",
+                company: " ",
+                date: " ",
                 description: "Diseño e implementación de interfaces responsive accesibles (WCAG 2.1). Colaboración estrecha con diseñadores UX/UI en Figma para trasladar mockups a código funcional.",
                 tags: ["JavaScript", "HTML5/CSS3", "Sass", "REST APIs", "Git"]
             }
@@ -816,9 +825,8 @@
             document.getElementById('contactLocationDisplay').innerText = userProfile.location;
             document.getElementById('footerName').innerText = userProfile.name;
             document.getElementById('footerYear').innerText = new Date().getFullYear();
-            document.getElementById('botHeaderName').innerText = `Asistente de ${firstName}`;
+            document.getElementById('botHeaderName').innerText = `Asistente IA de ${firstName}`;
 
-            // Actualizar foto de perfil
             const imgEl = document.getElementById('aboutImage');
             if (imgEl && userProfile.photo) {
                 imgEl.src = userProfile.photo;
@@ -1097,7 +1105,14 @@
             setTimeout(() => toast.classList.add('hidden'), 3000);
         }
 
-        // --- 5. LÓGICA DEL ASISTENTE VIRTUAL ---
+        // --- 5. LÓGICA DEL ASISTENTE VIRTUAL (CLOUDFLARE WORKER + RESPALDO LOCAL) ---
+        const externalBotConfig = {
+            webhookUrl: "https://portafolio-asistente.carlosdarbeau.workers.dev",
+            timeoutMs: 10000
+        };
+
+        let chatHistory = [];
+
         function toggleChatWidget() {
             const chatWin = document.getElementById('chatWindow');
             chatWin.classList.toggle('hidden');
@@ -1109,10 +1124,10 @@
         function initChatGreeting() {
             const container = document.getElementById('chatMessagesContainer');
             container.innerHTML = '';
-            appendChatMessage(
-                `¡Hola! 👋 Soy el asistente virtual de <strong>${userProfile.name}</strong> (${userProfile.role}). Puedo contarte sobre su experiencia laboral, stack tecnológico, proyectos o datos de contacto. ¿Qué te gustaría saber?`,
-                'bot'
-            );
+            chatHistory = [];
+            const greeting = `¡Hola! 👋 Soy el asistente virtual de <strong>${userProfile.name}</strong> (${userProfile.role}). Puedo contarte sobre su experiencia laboral, stack tecnológico, proyectos, disponibilidad o contacto. ¿Qué te gustaría saber?`;
+            chatHistory.push({ role: 'assistant', text: greeting });
+            appendChatMessage(greeting, 'bot');
         }
 
         function resetChatHistory() {
@@ -1126,23 +1141,70 @@
             handleChatSubmit(new Event('submit'));
         }
 
-        function handleChatSubmit(event) {
+        async function handleChatSubmit(event) {
             event.preventDefault();
             const input = document.getElementById('chatUserInput');
             const userText = input.value.trim();
             if (!userText) return;
 
             appendChatMessage(userText, 'user');
+            chatHistory.push({ role: 'user', text: userText });
             input.value = '';
 
-            // Mostrar indicador de escritura
             const typingId = showBotTyping();
 
-            setTimeout(() => {
+            try {
+                const reply = await fetchExternalOrLocalReply(userText);
                 removeBotTyping(typingId);
-                const reply = generateSmartPortfolioReply(userText);
+                chatHistory.push({ role: 'assistant', text: reply });
                 appendChatMessage(reply, 'bot');
-            }, 500);
+            } catch (err) {
+                removeBotTyping(typingId);
+                const fallback = generateSmartPortfolioReply(userText);
+                chatHistory.push({ role: 'assistant', text: fallback });
+                appendChatMessage(fallback, 'bot');
+            }
+        }
+
+        async function fetchExternalOrLocalReply(message) {
+            if (!externalBotConfig.webhookUrl) {
+                await new Promise(resolve => setTimeout(resolve, 450));
+                return generateSmartPortfolioReply(message);
+            }
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), externalBotConfig.timeoutMs);
+
+            try {
+                const response = await fetch(externalBotConfig.webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        message,
+                        profile: userProfile,
+                        experiences,
+                        skills: skillsData,
+                        projects: projectsData,
+                        history: chatHistory.slice(-8)
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                const externalText = data.reply || data.response || data.output || data.message;
+
+                if (!externalText || typeof externalText !== 'string') {
+                    return generateSmartPortfolioReply(message);
+                }
+
+                return externalText;
+            } finally {
+                clearTimeout(timer);
+            }
         }
 
         function appendChatMessage(htmlContent, sender) {
@@ -1184,11 +1246,16 @@
             if (el) el.remove();
         }
 
-        // Cerebro dinámico conectado al perfil, experiencias, skills y proyectos actuales
+        // Respaldo inteligente local en caso de que el Worker no responda
         function generateSmartPortfolioReply(rawQuestion) {
             const q = rawQuestion.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-            // 1. Experiencia laboral
+            // 1. Disponibilidad y modalidad
+            if (q.includes('disponib') || q.includes('modalidad') || q.includes('remoto') || q.includes('freelance') || q.includes('contratar') || q.includes('horario')) {
+                return `🎯 <strong>Disponibilidad de ${userProfile.name}:</strong><br><br>• <strong>Estado:</strong> Abierto a vacantes full-time, consultorías y proyectos freelance.<br>• <strong>Modalidad:</strong> ${userProfile.location}.<br>• <strong>Contacto directo:</strong> <a href="mailto:${userProfile.email}" class="text-indigo-400 underline">${userProfile.email}</a>`;
+            }
+
+            // 2. Experiencia laboral
             if (q.includes('experiencia') || q.includes('trabajo') || q.includes('empleo') || q.includes('trayectoria') || q.includes('cargo')) {
                 if (!experiences.length) {
                     return `${userProfile.name} es ${userProfile.role}. Actualmente está abierto a nuevos retos profesionales.`;
@@ -1197,35 +1264,34 @@
                 return `Aquí tienes el resumen de la trayectoria de <strong>${userProfile.name}</strong>:<br><br>${list}`;
             }
 
-            // 2. Habilidades / Tecnologías
+            // 3. Habilidades / Tecnologías
             if (q.includes('tecnolog') || q.includes('habilidad') || q.includes('stack') || q.includes('lenguaje') || q.includes('dominas') || q.includes('react') || q.includes('node')) {
                 const topSkills = skillsData.map(s => s.name).join(', ');
                 return `<strong>${userProfile.name}</strong> domina tecnologías Fullstack como:<br><br>⚡ <strong>Stack:</strong> ${topSkills}.<br><br>Puedes filtrar cada área (Frontend, Backend o DevOps) en la sección de <em>Habilidades</em>.`;
             }
 
-            // 3. Proyectos
+            // 4. Proyectos
             if (q.includes('proyecto') || q.includes('portafolio') || q.includes('app') || q.includes('sistema') || q.includes('hecho')) {
                 const projs = projectsData.map(p => `• <strong>${p.title}</strong>: ${p.description}`).join('<br>');
                 return `Estos son algunos de los proyectos destacados de ${userProfile.name}:<br><br>${projs}`;
             }
 
-            // 4. Contacto / Ubicación / Disponibilidad
-            if (q.includes('contact') || q.includes('correo') || q.includes('email') || q.includes('ubicacion') || q.includes('donde') || q.includes('disponib') || q.includes('contratar')) {
-                return `📍 <strong>Ubicación:</strong> ${userProfile.location}<br>✉️ <strong>Correo:</strong> <a href="mailto:${userProfile.email}" class="text-indigo-400 underline">${userProfile.email}</a><br><br>Actualmente está disponible para proyectos, consultorías o vacantes a tiempo completo.`;
+            // 5. Contacto / Ubicación
+            if (q.includes('contact') || q.includes('correo') || q.includes('email') || q.includes('ubicacion') || q.includes('donde')) {
+                return `📍 <strong>Ubicación:</strong> ${userProfile.location}<br>✉️ <strong>Correo:</strong> <a href="mailto:${userProfile.email}" class="text-indigo-400 underline">${userProfile.email}</a><br><br>También puedes usar el formulario en la sección de <em>Contacto</em>.`;
             }
 
-            // 5. Quién es / Perfil
+            // 6. Quién es / Perfil
             if (q.includes('quien') || q.includes('sobre ti') || q.includes('perfil') || q.includes('carlos') || q.includes('estudios') || q.includes('analista')) {
                 return `<strong>${userProfile.name}</strong> es ${userProfile.role}.<br><br>${userProfile.bio}`;
             }
 
-            // 6. Saludos
+            // 7. Saludos
             if (q.includes('hola') || q.includes('buenos') || q.includes('buenas') || q.includes('saludos')) {
-                return `¡Hola! ¿En qué te puedo ayudar respecto al perfil profesional de ${userProfile.name}? Puedes preguntarme por su <strong>experiencia</strong>, <strong>tecnologías</strong> o <strong>proyectos</strong>.`;
+                return `¡Hola! ¿En qué te puedo ayudar respecto al perfil profesional de ${userProfile.name}? Puedes preguntarme por su <strong>experiencia</strong>, <strong>tecnologías</strong>, <strong>proyectos</strong> o <strong>disponibilidad</strong>.`;
             }
 
-            // Respuesta por defecto inteligente
-            return `Puedo ayudarte con información específica sobre <strong>${userProfile.name}</strong>:<br>• Escribe <em>"experiencia"</em> para ver sus roles.<br>• Escribe <em>"tecnologías"</em> para conocer su stack.<br>• Escribe <em>"contacto"</em> para obtener su correo (${userProfile.email}).`;
+            return `Puedo ayudarte con información específica sobre <strong>${userProfile.name}</strong>:<br>• Escribe <em>"experiencia"</em> para ver sus roles.<br>• Escribe <em>"tecnologías"</em> para conocer su stack.<br>• Escribe <em>"disponibilidad"</em> para ver modalidad y estado.<br>• Escribe <em>"contacto"</em> para obtener su correo (${userProfile.email}).`;
         }
 
         // Mobile Menu toggle
